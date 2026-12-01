@@ -5,10 +5,9 @@ declare(strict_types=1);
 namespace Sylius\Telemetry;
 
 use Sylius\Component\Core\Telemetry\TelemetrySendManagerInterface;
-use Symfony\Component\Config\FileLocator;
+use Sylius\Telemetry\DependencyInjection\TelemetryServicesLoader;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
-use Symfony\Component\DependencyInjection\Loader\XmlFileLoader;
 
 class TelemetryCompilerPass implements CompilerPassInterface
 {
@@ -23,12 +22,11 @@ class TelemetryCompilerPass implements CompilerPassInterface
         }
 
         $env = (string) $container->getParameter('kernel.environment');
-        if (str_starts_with($env, 'dev') || str_starts_with($env, 'test')) {
+        if (0 === strpos($env, 'dev') || 0 === strpos($env, 'test')) {
             return;
         }
 
-        $loader = new XmlFileLoader($container, new FileLocator(__DIR__ . '/Resources/config'));
-        $loader->load('services.xml');
+        TelemetryServicesLoader::load($container);
     }
 
     protected function isTelemetrySupported(): bool

@@ -1,44 +1,35 @@
 <?php
 
-/*
- * This file is part of the Sylius package.
- *
- * (c) Sylius Sp. z o.o.
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
- */
-
 declare(strict_types=1);
 
 namespace Sylius\Telemetry\Sender;
 
-use GuzzleHttp\Client;
-use GuzzleHttp\Exception\GuzzleException;
+use Symfony\Component\HttpClient\HttpClient;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
 
-final class TelemetrySender implements TelemetrySenderInterface
+final class SymfonyHttpClientTelemetrySender implements TelemetrySenderInterface
 {
     private const TIMEOUT = 5;
 
     /** @var string */
     private $url;
 
-    public function __construct(string $url)
+    /** @var HttpClientInterface */
+    private $httpClient;
+
+    public function __construct(string $url, ?HttpClientInterface $httpClient = null)
     {
         $this->url = $url;
+        $this->httpClient = $httpClient ?? HttpClient::create();
     }
 
     /** @param array<string, mixed> $telemetryData */
     public function send(array $telemetryData): bool
     {
         try {
-            $client = new Client([
-                'timeout' => self::TIMEOUT,
-                'verify' => false,
-            ]);
-
-            $response = $client->request('POST', $this->url, [
+            $response = $this->httpClient->request('POST', $this->url, [
                 'json' => $telemetryData,
+                'timeout' => self::TIMEOUT,
                 'headers' => [
                     'Content-Type' => 'application/json',
                     'User-Agent' => 'Sylius-Prism/1.0',
@@ -46,8 +37,6 @@ final class TelemetrySender implements TelemetrySenderInterface
             ]);
 
             return $response->getStatusCode() === 200;
-        } catch (GuzzleException $exception) {
-            return false;
         } catch (\Throwable $exception) {
             return false;
         }
