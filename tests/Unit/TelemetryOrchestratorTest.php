@@ -30,7 +30,7 @@ final class TelemetryOrchestratorTest extends TestCase
 
         $data = $orchestrator->getData(Request::create('https://example.com'));
 
-        self::assertSame(2, $data['schema_version']);
+        self::assertSame(3, $data['schema_version']);
         self::assertSame('install-xyz', $data['installation_id']);
         self::assertArrayHasKey('collected_at', $data);
         self::assertArrayHasKey('period', $data);
