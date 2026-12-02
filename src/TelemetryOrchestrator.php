@@ -19,7 +19,7 @@ use Symfony\Component\HttpFoundation\Request;
 
 final class TelemetryOrchestrator implements TelemetryOrchestratorInterface
 {
-    private const SCHEMA_VERSION = 2;
+    private const SCHEMA_VERSION = 3;
 
     /** @var InstallationIdGeneratorInterface */
     private $installationIdGenerator;
