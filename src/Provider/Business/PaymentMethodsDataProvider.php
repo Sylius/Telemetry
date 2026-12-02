@@ -38,14 +38,17 @@ final class PaymentMethodsDataProvider implements DataProviderInterface
     public function provide(): TelemetryDataInterface
     {
         try {
+            $oneMonthAgo = (new \DateTimeImmutable('-1 month'))->format('Y-m-d H:i:s');
+
             $results = $this->queryTimeoutRunner->fetchAllAssociative(
                 $this->connection,
                 'SELECT pm.code, gc.factory_name, pm.is_enabled, COUNT(p.id) as payments_count
                  FROM sylius_payment_method pm
                  JOIN sylius_gateway_config gc ON pm.gateway_config_id = gc.id
-                 LEFT JOIN sylius_payment p ON p.method_id = pm.id
+                 LEFT JOIN sylius_payment p ON p.method_id = pm.id AND p.created_at >= :oneMonthAgo
                  WHERE EXISTS (SELECT 1 FROM sylius_payment_method_channels pmc WHERE pmc.payment_method_id = pm.id)
-                 GROUP BY pm.id, pm.code, gc.factory_name, pm.is_enabled'
+                 GROUP BY pm.id, pm.code, gc.factory_name, pm.is_enabled',
+                ['oneMonthAgo' => $oneMonthAgo]
             );
 
             $providers = [];

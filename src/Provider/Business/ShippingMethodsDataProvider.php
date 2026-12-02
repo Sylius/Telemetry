@@ -38,14 +38,17 @@ final class ShippingMethodsDataProvider implements DataProviderInterface
     public function provide(): TelemetryDataInterface
     {
         try {
+            $oneMonthAgo = (new \DateTimeImmutable('-1 month'))->format('Y-m-d H:i:s');
+
             $results = $this->queryTimeoutRunner->fetchAllAssociative(
                 $this->connection,
                 'SELECT sm.code, sm.calculator, sm.is_enabled, COUNT(s.id) as shipments_count
                  FROM sylius_shipping_method sm
-                 LEFT JOIN sylius_shipment s ON s.method_id = sm.id
+                 LEFT JOIN sylius_shipment s ON s.method_id = sm.id AND s.created_at >= :oneMonthAgo
                  WHERE sm.archived_at IS NULL
                    AND EXISTS (SELECT 1 FROM sylius_shipping_method_channels smc WHERE smc.shipping_method_id = sm.id)
-                 GROUP BY sm.id, sm.code, sm.calculator, sm.is_enabled'
+                 GROUP BY sm.id, sm.code, sm.calculator, sm.is_enabled',
+                ['oneMonthAgo' => $oneMonthAgo]
             );
 
             $providers = [];

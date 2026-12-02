@@ -40,17 +40,22 @@ final class MetricsCountsDataProvider implements DataProviderInterface
     public function provide(): TelemetryDataInterface
     {
         try {
+            $oneMonthAgo = (new \DateTimeImmutable('-1 month'))->format('Y-m-d H:i:s');
+
             $counts = $this->queryTimeoutRunner->fetchAssociative(
                 $this->connection,
                 'SELECT
-                    (SELECT COUNT(id) FROM sylius_customer) as customers_count,
+                    (SELECT COUNT(id) FROM sylius_customer WHERE created_at >= :oneMonthAgo) as customers_count,
                     (SELECT COUNT(id) FROM sylius_product) as products_count,
                     (SELECT COUNT(id) FROM sylius_product_variant) as product_variants_count,
                     (SELECT COUNT(id) FROM sylius_product_variant WHERE shipping_required = false) as virtual_product_variants_count,
-                    (SELECT COUNT(id) FROM sylius_order WHERE checkout_state = :completedState) as orders_count,
+                    (SELECT COUNT(id) FROM sylius_order
+                        WHERE checkout_state = :completedState
+                          AND checkout_completed_at >= :oneMonthAgo) as orders_count,
                     (SELECT COUNT(id) FROM sylius_channel WHERE enabled = true) as channels_count',
                 [
                     'completedState' => self::ORDER_CHECKOUT_STATE_COMPLETED,
+                    'oneMonthAgo' => $oneMonthAgo,
                 ]
             );
 
