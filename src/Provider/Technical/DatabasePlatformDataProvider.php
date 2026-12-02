@@ -77,6 +77,15 @@ final class DatabasePlatformDataProvider implements DataProviderInterface
 
     private function classifyPlatform(AbstractPlatform $platform): ?string
     {
+        // MariaDB before MySQL — MariaDb1027Platform extends MySqlPlatform on DBAL 2.
+        if ((class_exists('Doctrine\\DBAL\\Platforms\\MariaDBPlatform')
+                && $platform instanceof \Doctrine\DBAL\Platforms\MariaDBPlatform)
+            || (class_exists('Doctrine\\DBAL\\Platforms\\MariaDb1027Platform')
+                && $platform instanceof \Doctrine\DBAL\Platforms\MariaDb1027Platform)
+        ) {
+            return 'mariadb';
+        }
+
         if ((class_exists('Doctrine\\DBAL\\Platforms\\AbstractMySQLPlatform')
                 && $platform instanceof \Doctrine\DBAL\Platforms\AbstractMySQLPlatform)
             || (class_exists('Doctrine\\DBAL\\Platforms\\MySqlPlatform')
@@ -155,6 +164,7 @@ final class DatabasePlatformDataProvider implements DataProviderInterface
                     'SELECT VERSION()',
                 ];
             case 'mysql':
+            case 'mariadb':
                 return [
                     'SELECT VERSION()',
                 ];
