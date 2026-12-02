@@ -23,12 +23,12 @@ final class InstalledPluginsDataProvider implements DataProviderInterface
 {
     private const PACKAGIST_NOTIFICATION_URL = 'https://packagist.org/downloads/';
 
-    /** @var string */
-    private $projectDir;
+    /** @var string|null */
+    private $installedJsonPath;
 
-    public function __construct(string $projectDir)
+    public function __construct(?string $installedJsonPath = null)
     {
-        $this->projectDir = $projectDir;
+        $this->installedJsonPath = $installedJsonPath;
     }
 
     public function provide(): TelemetryDataInterface
@@ -58,21 +58,83 @@ final class InstalledPluginsDataProvider implements DataProviderInterface
     /** @return list<string> */
     private function getPublicPackageNames(): array
     {
-        $lockPath = $this->projectDir . '/composer.lock';
+        $installedJsonPath = $this->installedJsonPath !== null
+            ? $this->installedJsonPath
+            : $this->resolveInstalledJsonPath();
 
-        if (!file_exists($lockPath) || !($content = file_get_contents($lockPath))) {
-            return [];
+        $names = $this->readPackagistPackagesFrom($installedJsonPath);
+        if ($names !== null) {
+            return $names;
         }
 
-        $lock = json_decode($content, true);
+        $fallback = $this->readPackagistPackagesFrom($this->resolveComposerLockPath($installedJsonPath));
+
+        return $fallback !== null ? $fallback : [];
+    }
+
+    /**
+     * Reads a Composer-shaped JSON file (installed.json or composer.lock) and returns the list of
+     * package names whose `notification-url` points to Packagist. Both files share the same
+     * top-level `packages` array shape.
+     *
+     * Returns null when the source is unavailable or malformed (so caller can try fallback);
+     * returns an array (possibly empty) when the source parsed successfully.
+     *
+     * @return list<string>|null
+     */
+    private function readPackagistPackagesFrom(?string $path): ?array
+    {
+        if ($path === null || !file_exists($path) || !($content = file_get_contents($path))) {
+            return null;
+        }
+
+        $data = json_decode($content, true);
+
+        if (!is_array($data) || !is_array($data['packages'] ?? null)) {
+            return null;
+        }
 
         $names = [];
-        foreach ($lock['packages'] ?? [] as $package) {
-            if (($package['notification-url'] ?? '') === self::PACKAGIST_NOTIFICATION_URL) {
-                $names[] = $package['name'];
+        foreach ($data['packages'] as $package) {
+            if (!is_array($package)) {
+                continue;
+            }
+
+            if (($package['notification-url'] ?? '') !== self::PACKAGIST_NOTIFICATION_URL) {
+                continue;
+            }
+
+            $name = $package['name'] ?? null;
+            if (is_string($name)) {
+                $names[] = $name;
             }
         }
 
         return $names;
+    }
+
+    private function resolveInstalledJsonPath(): ?string
+    {
+        try {
+            $fileName = (new \ReflectionClass(InstalledVersions::class))->getFileName();
+        } catch (\ReflectionException $e) {
+            return null;
+        }
+
+        if ($fileName === false) {
+            return null;
+        }
+
+        return dirname($fileName) . '/installed.json';
+    }
+
+    private function resolveComposerLockPath(?string $installedJsonPath): ?string
+    {
+        if ($installedJsonPath === null) {
+            return null;
+        }
+
+        // {projectDir}/vendor/composer/installed.json -> {projectDir}/composer.lock
+        return dirname($installedJsonPath, 3) . '/composer.lock';
     }
 }
