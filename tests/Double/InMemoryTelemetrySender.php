@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Sylius\Telemetry\Tests\Double;
 
-use Sylius\Telemetry\Sender\TelemetrySenderInterface;
+use Sylius\Component\Core\Telemetry\Sender\TelemetrySenderInterface;
 
 final class InMemoryTelemetrySender implements TelemetrySenderInterface
 {
