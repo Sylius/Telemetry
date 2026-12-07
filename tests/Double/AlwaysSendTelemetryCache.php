@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Sylius\Telemetry\Tests\Double;
 
-use Sylius\Component\Core\Telemetry\Cache\TelemetryCacheInterface;
+use Sylius\Telemetry\Cache\TelemetryCacheInterface;
 
 final class AlwaysSendTelemetryCache implements TelemetryCacheInterface
 {
