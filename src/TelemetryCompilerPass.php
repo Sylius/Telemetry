@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 namespace Sylius\Telemetry;
 
-use Sylius\Component\Core\Telemetry\TelemetrySendManagerInterface;
 use Sylius\Telemetry\DependencyInjection\TelemetryServicesLoader;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -31,7 +30,7 @@ class TelemetryCompilerPass implements CompilerPassInterface
 
     protected function isTelemetrySupported(): bool
     {
-        return interface_exists(TelemetrySendManagerInterface::class)
+        return interface_exists(\Sylius\Component\Core\Telemetry\TelemetrySendManagerInterface::class)
             || interface_exists(\Sylius\Telemetry\TelemetrySendManagerInterface::class);
     }
 }
