@@ -73,7 +73,6 @@ return static function (ContainerConfigurator $container): void {
         ->tag('sylius.telemetry.collector');
 
     $services->set('sylius.telemetry.data_provider.installed_plugins', InstalledPluginsDataProvider::class)
-        ->args(['%kernel.project_dir%'])
         ->lazy(DataProviderInterface::class)
         ->tag('sylius.telemetry.plugins_data_provider');
 
