@@ -25,7 +25,7 @@ or used directly, so the [Sylius Backward Compatibility Promise](https://docs.sy
 covers only:
 
 * `Sylius\Telemetry\TelemetryCompilerPass` and `Sylius\Telemetry\LoadTelemetryServicesPass`,
-* the configuration: the `SYLIUS_TELEMETRY_*` environment variables and the `sylius_core.telemetry` node.
+* the configuration: the `SYLIUS_TELEMETRY_*` environment variables.
 
 Everything else, including all other classes and interfaces, service ids, tags and the format of the collected
 data, is internal and may change in any release.
