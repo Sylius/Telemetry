@@ -22,10 +22,7 @@ final class YourPlugin extends Bundle
 
 This package is the telemetry runtime used by Sylius and its official plugins. It is not meant to be extended
 or used directly, so the [Sylius Backward Compatibility Promise](https://docs.sylius.com/the-book/organization/backward-compatibility-promise)
-covers only:
-
-* `Sylius\Telemetry\TelemetryCompilerPass` and `Sylius\Telemetry\LoadTelemetryServicesPass`,
-* the configuration: the `SYLIUS_TELEMETRY_*` environment variables.
+covers only `Sylius\Telemetry\TelemetryCompilerPass` and `Sylius\Telemetry\LoadTelemetryServicesPass`.
 
 Everything else, including all other classes and interfaces, service ids, tags and the format of the collected
 data, is internal and may change in any release.
