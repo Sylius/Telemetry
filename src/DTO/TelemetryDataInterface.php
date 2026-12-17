@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Telemetry\DTO;
 
+/** @internal */
 interface TelemetryDataInterface
 {
     /** @return array<array-key, mixed> */

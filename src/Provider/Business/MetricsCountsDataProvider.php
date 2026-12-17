@@ -20,6 +20,7 @@ use Sylius\Telemetry\DTO\TelemetryDataInterface;
 use Sylius\Telemetry\Mapper\ValueRangeMapper;
 use Sylius\Telemetry\Query\TimeoutRunner;
 
+/** @internal */
 final class MetricsCountsDataProvider implements DataProviderInterface
 {
     // Mirrors Sylius\Component\Core\OrderCheckoutStates::STATE_COMPLETED.

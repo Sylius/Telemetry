@@ -19,6 +19,7 @@ use Sylius\Telemetry\DTO\Plugins\InstalledPluginsData;
 use Sylius\Telemetry\DTO\Plugins\PluginData;
 use Sylius\Telemetry\DTO\TelemetryDataInterface;
 
+/** @internal */
 final class InstalledPluginsDataProvider implements DataProviderInterface
 {
     private const PACKAGIST_NOTIFICATION_URL = 'https://packagist.org/downloads/';

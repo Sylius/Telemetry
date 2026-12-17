@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Telemetry\Cache;
 
+/** @internal */
 interface TelemetryCacheInterface
 {
     public function shouldSendTelemetry(): bool;

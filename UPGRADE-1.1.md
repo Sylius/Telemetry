@@ -1,3 +1,16 @@
+# UPGRADE FROM `1.1.0` TO `1.1.1`
+
+## Telemetry classes marked as internal
+
+All classes and interfaces in the `Sylius\Telemetry\` namespace are now marked as `@internal`, as they were
+in Sylius core before the move. They are not covered by the backward compatibility promise and may change
+in any release.
+
+The only exceptions are the package entry points:
+
+* `Sylius\Telemetry\TelemetryCompilerPass`,
+* `Sylius\Telemetry\LoadTelemetryServicesPass`.
+
 # UPGRADE FROM `1.0` TO `1.1`
 
 ## Telemetry moved from Sylius core to this package

@@ -15,6 +15,7 @@ namespace Sylius\Telemetry\DTO\Plugins;
 
 use Sylius\Telemetry\DTO\TelemetryDataInterface;
 
+/** @internal */
 final class InstalledPluginsData implements TelemetryDataInterface
 {
     /** @var list<PluginData> */

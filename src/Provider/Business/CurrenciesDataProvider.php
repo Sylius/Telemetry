@@ -19,6 +19,7 @@ use Sylius\Telemetry\DTO\Business\CurrenciesData;
 use Sylius\Telemetry\DTO\TelemetryDataInterface;
 use Sylius\Telemetry\Query\TimeoutRunner;
 
+/** @internal */
 final class CurrenciesDataProvider implements DataProviderInterface
 {
     /** @var Connection */

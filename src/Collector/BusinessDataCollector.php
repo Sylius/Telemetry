@@ -15,6 +15,7 @@ namespace Sylius\Telemetry\Collector;
 
 use Sylius\Telemetry\DataProvider\DataProviderInterface;
 
+/** @internal */
 final class BusinessDataCollector implements TelemetryDataCollectorInterface
 {
     private const METRICS_KEYS = [

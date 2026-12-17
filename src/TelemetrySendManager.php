@@ -17,6 +17,7 @@ use Sylius\Telemetry\Cache\TelemetryCacheInterface;
 use Sylius\Telemetry\Sender\TelemetrySenderInterface;
 use Symfony\Component\HttpFoundation\Request;
 
+/** @internal */
 final class TelemetrySendManager implements TelemetrySendManagerInterface
 {
     /** @var TelemetryOrchestratorInterface */

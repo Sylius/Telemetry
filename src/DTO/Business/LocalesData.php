@@ -15,6 +15,7 @@ namespace Sylius\Telemetry\DTO\Business;
 
 use Sylius\Telemetry\DTO\TelemetryDataInterface;
 
+/** @internal */
 final class LocalesData implements TelemetryDataInterface
 {
     /** @var list<string> */

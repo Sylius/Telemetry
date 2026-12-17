@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Telemetry\Mapper;
 
+/** @internal */
 final class ValueRangeMapper
 {
     private const GMV_RANGES = [

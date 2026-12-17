@@ -15,6 +15,7 @@ namespace Sylius\Telemetry\DTO\Business;
 
 use Sylius\Telemetry\DTO\TelemetryDataInterface;
 
+/** @internal */
 final class ShippingMethodsData implements TelemetryDataInterface
 {
     /** @var list<ShippingProviderData> */

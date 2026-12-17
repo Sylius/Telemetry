@@ -7,6 +7,7 @@ namespace Sylius\Telemetry\Sender;
 use GuzzleHttp\Client;
 use GuzzleHttp\ClientInterface;
 
+/** @internal */
 final class GuzzleTelemetrySender implements TelemetrySenderInterface
 {
     private const TIMEOUT = 5;

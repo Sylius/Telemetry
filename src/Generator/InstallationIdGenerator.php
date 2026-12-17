@@ -16,6 +16,7 @@ namespace Sylius\Telemetry\Generator;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\HttpFoundation\Request;
 
+/** @internal */
 final class InstallationIdGenerator implements InstallationIdGeneratorInterface
 {
     /** @var string */

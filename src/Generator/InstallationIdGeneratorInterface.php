@@ -15,6 +15,7 @@ namespace Sylius\Telemetry\Generator;
 
 use Symfony\Component\HttpFoundation\Request;
 
+/** @internal */
 interface InstallationIdGeneratorInterface
 {
     public function generate(Request $request): string;

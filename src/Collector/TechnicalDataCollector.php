@@ -15,6 +15,7 @@ namespace Sylius\Telemetry\Collector;
 
 use Sylius\Telemetry\DataProvider\DataProviderInterface;
 
+/** @internal */
 final class TechnicalDataCollector implements TelemetryDataCollectorInterface
 {
     /** @var iterable<DataProviderInterface> */
