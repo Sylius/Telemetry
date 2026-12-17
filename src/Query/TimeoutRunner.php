@@ -16,6 +16,7 @@ namespace Sylius\Telemetry\Query;
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Platforms\AbstractPlatform;
 
+/** @internal */
 final class TimeoutRunner
 {
     /** @var int */

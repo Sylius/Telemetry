@@ -7,6 +7,7 @@ namespace Sylius\Telemetry\Sender;
 use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Contracts\HttpClient\HttpClientInterface;
 
+/** @internal */
 final class SymfonyHttpClientTelemetrySender implements TelemetrySenderInterface
 {
     private const TIMEOUT = 5;

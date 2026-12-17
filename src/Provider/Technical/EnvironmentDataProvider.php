@@ -17,6 +17,7 @@ use Sylius\Telemetry\DataProvider\DataProviderInterface;
 use Sylius\Telemetry\DTO\Technical\EnvironmentData;
 use Sylius\Telemetry\DTO\TelemetryDataInterface;
 
+/** @internal */
 final class EnvironmentDataProvider implements DataProviderInterface
 {
     /** @var string */

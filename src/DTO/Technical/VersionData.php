@@ -15,6 +15,7 @@ namespace Sylius\Telemetry\DTO\Technical;
 
 use Sylius\Telemetry\DTO\TelemetryDataInterface;
 
+/** @internal */
 final class VersionData implements TelemetryDataInterface
 {
     /** @var string */

@@ -17,6 +17,7 @@ use Sylius\Telemetry\Cache\TelemetryCacheInterface;
 use Sylius\Telemetry\TelemetrySendManagerInterface;
 use Symfony\Component\HttpKernel\Event\TerminateEvent;
 
+/** @internal */
 class TelemetryListener
 {
     /** @var TelemetrySendManagerInterface */

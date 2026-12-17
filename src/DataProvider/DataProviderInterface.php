@@ -15,6 +15,7 @@ namespace Sylius\Telemetry\DataProvider;
 
 use Sylius\Telemetry\DTO\TelemetryDataInterface;
 
+/** @internal */
 interface DataProviderInterface
 {
     public function provide(): TelemetryDataInterface;

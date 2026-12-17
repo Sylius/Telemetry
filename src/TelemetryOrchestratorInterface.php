@@ -15,6 +15,7 @@ namespace Sylius\Telemetry;
 
 use Symfony\Component\HttpFoundation\Request;
 
+/** @internal */
 interface TelemetryOrchestratorInterface
 {
     /** @return array<string, mixed> */

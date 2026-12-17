@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 namespace Sylius\Telemetry\Collector;
 
+/** @internal */
 interface TelemetryDataCollectorInterface
 {
     public function getName(): string;

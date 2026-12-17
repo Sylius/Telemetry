@@ -19,6 +19,7 @@ use Sylius\Telemetry\DTO\Business\LocalesData;
 use Sylius\Telemetry\DTO\TelemetryDataInterface;
 use Sylius\Telemetry\Query\TimeoutRunner;
 
+/** @internal */
 final class LocalesDataProvider implements DataProviderInterface
 {
     /** @var Connection */

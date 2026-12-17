@@ -20,6 +20,7 @@ use Sylius\Telemetry\DataProvider\DataProviderInterface;
 use Sylius\Telemetry\DTO\Technical\DatabaseData;
 use Sylius\Telemetry\DTO\TelemetryDataInterface;
 
+/** @internal */
 final class DatabasePlatformDataProvider implements DataProviderInterface
 {
     /** @var ManagerRegistry */

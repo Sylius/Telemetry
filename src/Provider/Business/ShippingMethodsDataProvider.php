@@ -21,6 +21,7 @@ use Sylius\Telemetry\DTO\TelemetryDataInterface;
 use Sylius\Telemetry\Mapper\ValueRangeMapper;
 use Sylius\Telemetry\Query\TimeoutRunner;
 
+/** @internal */
 final class ShippingMethodsDataProvider implements DataProviderInterface
 {
     /** @var Connection */

@@ -20,6 +20,7 @@ use Sylius\Telemetry\DTO\TelemetryDataInterface;
 use Symfony\Component\HttpKernel\Kernel;
 use Twig\Environment;
 
+/** @internal */
 final class VersionDataProvider implements DataProviderInterface
 {
     /** @var string|null */

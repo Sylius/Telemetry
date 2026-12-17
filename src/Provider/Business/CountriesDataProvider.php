@@ -19,6 +19,7 @@ use Sylius\Telemetry\DTO\Business\CountriesData;
 use Sylius\Telemetry\DTO\TelemetryDataInterface;
 use Sylius\Telemetry\Query\TimeoutRunner;
 
+/** @internal */
 final class CountriesDataProvider implements DataProviderInterface
 {
     /** @var Connection */

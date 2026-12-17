@@ -17,6 +17,7 @@ use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\Schema\Index;
 use Doctrine\ORM\Tools\Event\GenerateSchemaEventArgs;
 
+/** @internal */
 final class TelemetryIndexSchemaListener
 {
     private const TABLE_NAME = 'sylius_order';
