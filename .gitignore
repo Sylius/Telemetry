@@ -3,3 +3,6 @@ composer.lock
 /var
 .phpunit.result.cache
 tests/TestApplication/.env.local
+/node_modules/
+/public/
+/compose.override.yml

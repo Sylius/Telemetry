@@ -1,0 +1,10 @@
+/.gitattributes             export-ignore
+/.github                    export-ignore
+/.gitignore                 export-ignore
+/assets                     export-ignore
+/AUDIT-IGNORE.md            export-ignore
+/compose.override.dist.yml  export-ignore
+/compose.yml                export-ignore
+/Makefile                   export-ignore
+/phpunit.xml.dist           export-ignore
+/tests                      export-ignore
