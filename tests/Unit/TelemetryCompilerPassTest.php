@@ -78,6 +78,29 @@ final class TelemetryCompilerPassTest extends TestCase
         $this->assertTrue($container->has('sylius.telemetry.send_manager'));
     }
 
+    public function testItSkipsWhenTelemetryIsDisabledInSyliusCore(): void
+    {
+        $container = $this->createContainer('prod');
+        $this->setTelemetryParameters($container);
+        $container->setParameter('sylius_core.telemetry.enabled', false);
+
+        (new TelemetryCompilerPass())->process($container);
+
+        $this->assertFalse($container->has('sylius.telemetry.send_manager'));
+        $this->assertFalse($container->has('sylius.telemetry.listener'));
+    }
+
+    public function testItLoadsTelemetryServicesWhenEnabledInSyliusCore(): void
+    {
+        $container = $this->createContainer('prod');
+        $this->setTelemetryParameters($container);
+        $container->setParameter('sylius_core.telemetry.enabled', true);
+
+        (new TelemetryCompilerPass())->process($container);
+
+        $this->assertTrue($container->has('sylius.telemetry.send_manager'));
+    }
+
     public function testItDefinesParametersMissingInLegacySyliusCore(): void
     {
         $container = $this->createContainer('prod');
