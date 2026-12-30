@@ -10,9 +10,17 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 
 class TelemetryCompilerPass implements CompilerPassInterface
 {
+    private const ENABLED_PARAMETER = 'sylius_core.telemetry.enabled';
+
     public function process(ContainerBuilder $container): void
     {
         if ($container->has('sylius.telemetry.send_manager')) {
+            return;
+        }
+
+        // Same opt-out as core's LoadTelemetryServicesPass. Legacy cores do not
+        // define the parameter; there the behaviour is unchanged.
+        if ($container->hasParameter(self::ENABLED_PARAMETER) && !$container->getParameter(self::ENABLED_PARAMETER)) {
             return;
         }
 
